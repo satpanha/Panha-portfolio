@@ -1,29 +1,21 @@
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
+import { siteConfig } from '../../lib/data';
 
 export default function Footer() {
   return (
-    <footer className="bg-primary text-white py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center sm:flex-row sm:justify-between">
-          <div className="text-center sm:text-left mb-4 sm:mb-0">
-            <p className="text-lg font-serif font-bold">Sat Panha</p>
-            <p className="text-sm font-sans">Creative Developer</p>
-          </div>
-          <div className="flex space-x-4">
-            <a href="#" className="text-white hover:text-accent transition-colors">
-              <FaGithub size={24} />
-            </a>
-            <a href="#" className="text-white hover:text-accent transition-colors">
-              <FaLinkedin size={24} />
-            </a>
-            <a href="#" className="text-white hover:text-accent transition-colors">
-              <FaTwitter size={24} />
-            </a>
-          </div>
+    <footer className="site-footer">
+      <div className="container footer-inner">
+        <div>
+          <div className="footer-brand">{siteConfig.name}</div>
+          <p className="footer-note">Software Developer · Full-Stack Development & Applied Data Science</p>
         </div>
-        <div className="text-center mt-8 text-sm text-white">
-          <p>&copy; {new Date().getFullYear()} Sat Panha. All rights reserved.</p>
+        <div className="footer-socials">
+          <a href={siteConfig.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a>
+          <a href={siteConfig.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17} /></a>
+          <a href={'mailto:' + siteConfig.email} aria-label="Email"><Mail size={17} /></a>
+          <a href="#home" aria-label="Back to top"><ArrowUp size={17} /></a>
         </div>
+        <div className="footer-copyright">© {new Date().getFullYear()} Sat Panha. All rights reserved.</div>
       </div>
     </footer>
   );
