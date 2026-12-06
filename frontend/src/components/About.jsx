@@ -1,37 +1,66 @@
 import { motion } from 'framer-motion';
 
-const sectionVariants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: 'easeOut' },
-  },
-};
+const highlights = [
+  { value: '6', label: 'Agile sprints', detail: 'CRM development experience' },
+  { value: '4', label: 'Camera prototype', detail: 'Traffic monitoring system' },
+  { value: '50+', label: 'Participants', detail: 'Coordinated in a live event' },
+];
 
 export default function About() {
   return (
     <motion.section
-      id="about-me"
-      className="scroll-mt-24 py-16 bg-secondary"
-      variants={sectionVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
+      id="about"
+      className="section section-muted"
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{ duration: 0.55 }}
     >
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 className="text-2xl sm:text-3xl font-bold text-primary font-serif">About Me</h2>
-        <p className="mt-4 text-text-dark font-sans">
-          Hello! I'm Sat Panha, a passionate software engineering student with a knack for building engaging web experiences. My journey into development started with a curiosity for how things work, which quickly evolved into a love for crafting elegant solutions through code.
-        </p>
-        <p className="mt-4 text-text-dark font-sans">
-          I specialize in full-stack web development, with a strong focus on React for dynamic front-ends and robust back-ends using Node.js and various databases. I thrive on challenges and constantly seek to learn new technologies to expand my skill set.
-        </p>
-        <h3 className="text-xl sm:text-2xl font-bold text-primary font-serif mt-8">Beyond the Code</h3>
-        <p className="mt-4 text-text-dark font-sans">
-          When I'm not coding, you can find me exploring new hiking trails, experimenting with new recipes in the kitchen, or diving into a good book. I believe that a balanced life fuels creativity and problem-solving, both in and out of development.
-        </p>
+      <div className="container">
+        <div className="section-heading">
+          <span className="eyebrow">01 / PROFILE</span>
+          <h2 className="section-title">Engineering with a <span>practical mindset.</span></h2>
+          <p className="section-description">
+            I enjoy understanding a problem first, then turning it into a solution that people can actually use.
+          </p>
+        </div>
+
+        <div className="about-grid">
+          <div className="about-copy">
+            <p>
+              I’m a Computer Science student specializing in Software Engineering at the Cambodia Academy of
+              Digital Technology (CADT). My work spans full-stack applications, backend services, information
+              retrieval, and computer vision.
+            </p>
+            <p>
+              During my software development internship, I contributed to a CRM platform and worked across
+              requirements, implementation, testing, and team delivery. In academic projects, I explore how
+              software and data can support practical needs—from searching Cambodian legal information to
+              monitoring traffic.
+            </p>
+            <p>
+              Beyond development, I enjoy coordinating people, breaking down complex tasks, and helping teams
+              move from an idea to a working result. I’m currently strengthening my backend, data, and platform
+              engineering skills.
+            </p>
+            <div className="about-focus-tags">
+              <span>Problem solving</span>
+              <span>Team collaboration</span>
+              <span>Continuous learning</span>
+            </div>
+          </div>
+
+          <div className="about-highlights">
+            {highlights.map((item) => (
+              <div className="metric-card" key={item.label}>
+                <strong>{item.value}</strong>
+                <span>{item.label}</span>
+                <small>{item.detail}</small>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </motion.section>
   );
-} 
+}

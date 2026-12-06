@@ -1,64 +1,61 @@
 import { motion } from 'framer-motion';
+import { ArrowUpRight, Github } from 'lucide-react';
 import { projectsContent } from '../../lib/data';
-
-const sectionVariants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: 'easeOut' },
-  },
-};
-
-const gridVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15, delayChildren: 0.2 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
 
 export default function Projects() {
   return (
     <motion.section
       id="projects"
-      className="scroll-mt-24 py-16 bg-secondary"
-      variants={sectionVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+      className="section"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.5 }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl sm:text-3xl font-bold text-primary text-center font-serif">{projectsContent.heading}</h2>
-        <motion.div
-          className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          variants={gridVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          {projectsContent.projects.map((p) => (
-            <motion.div
-              key={p.id}
-              className="rounded-xl border border-primary bg-white p-6 shadow-sm"
-              variants={itemVariants}
-              whileHover={{ scale: 1.05, boxShadow: "0px 8px 20px rgba(0,0,0,0.1)" }}
-            >
-              <h3 className="text-lg font-semibold text-primary">{p.title}</h3>
-              <p className="mt-2 text-text-dark flex-1">{p.description}</p>
-              <div className="mt-4 flex flex-col xs:flex-row items-stretch xs:items-center gap-2 xs:gap-3">
-                {p.liveLink && <a href={p.liveLink} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-white font-medium hover:bg-primary transition-colors text-center">View Demo</a>}
-                {p.githubLink && <a href={p.githubLink} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-md border border-primary px-4 py-2 text-primary font-medium hover:bg-secondary transition-colors text-center">GitHub Repo</a>}
+      <div className="container">
+        <div className="section-heading">
+          <span className="eyebrow">06 / SELECTED WORK</span>
+          <h2 className="section-title">Projects built around <span>real problems.</span></h2>
+          <p className="section-description">
+            A selection of engineering, research, and product-workflow projects. Each item is labelled by its current status.
+          </p>
+        </div>
+
+        <div className="project-grid">
+          {projectsContent.projects.map((project) => (
+            <article className="project-card" key={project.id}>
+              <div className={'project-visual ' + project.visualClass}>
+                {project.image ? (
+                  <img src={project.image} alt={project.imageAlt} loading="lazy" />
+                ) : (
+                  <span className="project-monogram">{project.visualLabel}</span>
+                )}
+                <span className="project-visual-caption">{project.category}</span>
               </div>
-            </motion.div>
-            
+
+              <div className="project-content">
+                <div className="project-meta">
+                  <span className="project-category">{project.category}</span>
+                  <span className="project-status">{project.status}</span>
+                </div>
+                <h3 className="project-title">{project.title}</h3>
+                <p className="project-period">{project.period}</p>
+                <p className="project-description">{project.description}</p>
+                <ul className="project-highlights">
+                  {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                </ul>
+                <div className="project-tags">
+                  {project.stack.map((item) => <span key={item}>{item}</span>)}
+                </div>
+                {project.githubLink && (
+                  <a className="project-link" href={project.githubLink} target="_blank" rel="noreferrer">
+                    <Github size={15} /> View repository <ArrowUpRight size={14} />
+                  </a>
+                )}
+              </div>
+            </article>
           ))}
-        </motion.div>
+        </div>
       </div>
     </motion.section>
   );

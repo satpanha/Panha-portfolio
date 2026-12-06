@@ -1,96 +1,56 @@
-import profilePhoto from "../assets/Sat_Panha_CSA.jpg";
-import cvFile from "../assets/Sat_Panha_CV.pdf";
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin } from 'lucide-react';
+import profilePhoto from '../assets/Sat_Panha_CSA.jpg';
+import { siteConfig } from '../../lib/data';
 
 export default function Hero() {
-  const handleLearnMoreClick = () => {
-    const aboutSection = document.getElementById("about-me");
-    if (aboutSection) {
-      aboutSection.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  const handleDownloadCV = () => {
-    console.log("Download CV clicked");
-    const link = document.createElement("a");
-    link.href = cvFile;
-    link.download = "Sat_Panha_CV.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
   return (
-    <div className="bg-secondary relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid md:grid-cols-2 gap-8 items-center py-12 md:py-20">
-          <div className="flex justify-center md:order-2">
-            <img
-              src={profilePhoto}
-              alt="Sat Panha"
-              className="rounded-full shadow-lg"
-            />
+    <section id="home" className="hero-section">
+      <div className="hero-grid-pattern" aria-hidden="true" />
+      <div className="container hero-layout">
+        <div className="hero-copy">
+          <div className="hero-kicker">
+            <span className="availability-dot" />
+            SOFTWARE ENGINEERING STUDENT · CADT
           </div>
-          <div className="text-center md:text-left md:order-1">
-            <p className="text-lg font-sans text-accent">Hi, I'm Sat Panha</p>
-            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-primary font-serif mt-2">
-              A Creative Developer Building Beautiful Web Experiences
-            </h1>
-            <p className="mt-4 text-text-dark font-sans">
-              I am a passionate software engineering student with a love for
-              building beautiful and functional web applications. I am here to
-              help you grow your business.
-            </p>
-            <div className="mt-8 flex flex-col sm:flex-row items-center sm:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+          <p className="hero-overline">HELLO, I’M</p>
+          <h1 className="hero-title">
+            Sat Panha<span className="hero-title-period">.</span>
+            <span className="hero-title-sub">Software Developer</span>
+          </h1>
+          <p className="hero-specialty">Full-Stack Development <span>+</span> Applied Data Science</p>
+          <p className="hero-description">
+            I build practical software for real-world workflows, from full-stack applications and backend services
+            to information retrieval and computer vision prototypes.
+          </p>
 
-              <button
-                type="button"
-                onClick={handleLearnMoreClick}
-                className="w-full sm:w-auto px-6 py-3 rounded-md text-lg font-medium 
-                text-white bg-[#03002E] border border-primary 
-                hover:bg-white hover:text-black
-                font-sans transition-all duration-300 ease-in-out"
-              >
-                Learn More
-              </button>
-
-              <button
-                type="button"
-                onClick={handleDownloadCV}
-                className="w-full sm:w-auto px-6 py-3 rounded-md text-lg font-medium 
-                text-primary bg-white border border-primary 
-                hover:bg-[#03002E] hover:text-white
-                font-sans transition-all duration-300 ease-in-out"
-              >
-                Download CV
-              </button>
-
-            </div>
-            <div className="mt-6 text-sm text-text-dark font-sans">
-              <span>Based in Cambodia</span>
-              <span className="mx-2">|</span>
-              <span>Open to work</span>
-              <span className="mx-2">|</span>
-              <span>Available for freelance</span>
-            </div>
-            <div className="mt-4 text-sm text-text-dark font-sans">
-              <span>Languages: English, Khmer</span>
-            </div>
-            <div className="mt-4 text-sm text-text-dark font-sans">
-              <span>Interests: Web Development, UI/UX Design</span>
-
-            </div>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={18} /></a>
+            <a className="button button-secondary" href="#contact">Get in touch</a>
           </div>
+
+          <div className="hero-socials" aria-label="Social links">
+            <a href={siteConfig.github} target="_blank" rel="noreferrer" aria-label="GitHub profile"><Github size={19} /> GitHub</a>
+            <a href={siteConfig.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><Linkedin size={19} /> LinkedIn</a>
+            <a href={'mailto:' + siteConfig.email} aria-label="Send email"><Mail size={19} /> Email</a>
+          </div>
+
+          <div className="hero-location"><MapPin size={15} /> {siteConfig.location} <span>·</span> Expected graduation 2027</div>
+        </div>
+
+        <div className="hero-visual">
+          <div className="hero-visual-orbit hero-visual-orbit-one" />
+          <div className="hero-visual-orbit hero-visual-orbit-two" />
+          <div className="hero-image-frame">
+            <img src={profilePhoto} alt="Portrait of Sat Panha" className="hero-image" />
+          </div>
+          <div className="hero-floating-card">
+            <span className="floating-card-label">CURRENT FOCUS</span>
+            <strong>Software · Data · Systems</strong>
+            <span className="floating-card-note">Building, testing and improving</span>
+          </div>
+          <a className="hero-scroll-cue" href="#about" aria-label="Scroll to about section"><ArrowDown size={17} /></a>
         </div>
       </div>
-      <div className="absolute bottom-0 left-0 w-full">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-          <path
-            fill="#E0F7FA"
-            fillOpacity="1"
-            d="M0,160L48,176C96,192,192,224,288,224C384,224,480,192,576,170.7C672,149,768,139,864,154.7C960,171,1056,213,1152,218.7C1248,224,1344,192,1392,176L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
-          ></path>
-        </svg>
-      </div>
-    </div>
+    </section>
   );
 }
