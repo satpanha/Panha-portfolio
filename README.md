@@ -4,9 +4,10 @@ A responsive personal portfolio built with React, Vite, Framer Motion, and Lucid
 
 ## Project structure
 
+- \`package.json\` and \`index.js\` — Root-level compatibility entry points for hosting platforms that still build from the repository root
 - \`frontend/\` — React application and portfolio assets
 - \`backend/\` — Express contact API that forwards messages to Telegram
-- \`render.yaml\` — Render Blueprint configuration for the backend service
+- \`render.yaml\` — Render Blueprint configuration for the backend
 - \`vercel.json\` — Vercel routing and deployment configuration
 
 ## Run locally
@@ -36,27 +37,34 @@ From \`frontend/\`, run:
 
 ## Deploy the backend to Render
 
-This repository is a monorepo. The backend's \`package.json\` and \`package-lock.json\` are inside \`backend/\`, not at the repository root.
+This repository is a monorepo. The backend's package manifest and lockfile are inside \`backend/\`.
 
-The root \`render.yaml\` defines the backend service with the correct working directory and commands:
+### Recommended Render configuration
+
+Use these settings for the backend Web Service:
 
 - **Root Directory:** \`backend\`
 - **Build Command:** \`npm ci\`
 - **Start Command:** \`npm start\`
 - **Health Check Path:** \`/api/health\`
 
-The backend is a Node.js Express service and does not require a separate compilation/build step. Do not use \`npm run build\` for the backend.
+The backend is a plain Node.js Express service and does not need a frontend-style compilation step. Do not run \`npm run build\` inside \`backend/\`.
 
-### Configure an existing Render service
+The root \`render.yaml\` declares these settings for a Render Blueprint. An existing manually-created Render service may need its dashboard settings updated separately; adding or merging \`render.yaml\` does not automatically change that service's existing Root Directory or commands.
 
-If the backend service was created manually rather than from the Blueprint, update these fields in **Render → Service → Settings → Build & Deploy**:
+### Root-level compatibility fallback
 
-1. Set Root Directory to \`backend\`.
-2. Set Build Command to \`npm ci\`.
-3. Set Start Command to \`npm start\`.
-4. Set Health Check Path to \`/api/health\`, if the field is available.
+If an existing Render service continues to run from the repository root with the build command \`npm install; npm run build\`, the root \`package.json\` and \`index.js\` provide a compatibility entry point:
 
-Then add the following environment variables under **Environment**:
+- Root \`npm install\` completes without needing a root dependency tree.
+- Root \`npm run build\` installs the backend's locked production dependencies using \`npm --prefix backend ci --omit=dev\`.
+- Root \`npm start\` launches the Express app through \`index.js\`.
+
+This fallback is intended for a backend Web Service. It does not replace the recommended Render Root Directory setting for \`backend\`.
+
+### Environment variables
+
+Set these in **Render → Environment**:
 
 - \`TELEGRAM_BOT_TOKEN\`
 - \`TELEGRAM_CHAT_ID\`
@@ -71,11 +79,9 @@ https://YOUR-BACKEND.onrender.com/api/health
 
 A healthy service returns JSON with \`ok: true\`.
 
-### Deploy from the Render Blueprint
+## Deploy the frontend
 
-To create the backend service using the repository configuration, create a new Blueprint in Render and select this repository. Render reads the root \`render.yaml\` and prompts for the two Telegram environment variables.
-
-The Blueprint defines the backend only. Deploy the frontend separately (for example, as a Vercel project with \`frontend/\` as its root directory).
+Deploy the frontend separately (for example, as a Vercel project) with \`frontend/\` as its root directory. If the frontend and backend use different domains, configure the frontend API base URL and backend CORS allowlist to match the deployed domains.
 
 ## Security
 

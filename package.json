@@ -1,0 +1,13 @@
+{
+  "name": "panha-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "npm --prefix backend ci --omit=dev",
+    "start": "node index.js"
+  }
+}
